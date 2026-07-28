@@ -1,0 +1,5 @@
+allowBuilds:
+  # sharp : optimiseur d'images de Next.js (tire par next, inoffensif ici car `images.unoptimized`)
+  sharp: true
+  # unrs-resolver : resolver natif d'eslint-plugin-import-x, tire par eslint-config-next
+  unrs-resolver: true

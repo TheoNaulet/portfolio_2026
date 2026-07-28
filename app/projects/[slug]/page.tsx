@@ -48,6 +48,14 @@ export default function ProjectPage({
         >
           {/* Hero */}
           <motion.div variants={fadeInUp} className="mb-12 md:mb-20">
+            {/* Lockup logo — l'icone du produit, comme en tete de fiche App Store */}
+            {project.image && (
+              <img
+                src={assetPath(project.image)}
+                alt={project.name}
+                className={`w-[80px] h-[80px] md:w-[104px] md:h-[104px] rounded-[20px] md:rounded-[26px] object-cover mb-7 shadow-[0_14px_38px_rgba(0,0,0,0.16)] ${project.slug === "h2air" ? "bg-[#0A1628]" : "bg-white"}`}
+              />
+            )}
             <div className="flex items-baseline gap-4 mb-4">
               <span className="font-condensed text-[12px] font-bold tracking-[0.1em] text-ink2 uppercase">
                 {project.year}
@@ -346,6 +354,38 @@ export default function ProjectPage({
                 </motion.div>
               ))}
           </motion.div>
+
+          {/* Posters — visuels plein-cadre de la fiche App Store (pas de mockup) */}
+          {project.screens.some((s) => s.type === "poster" && s.image) && (
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              className="mb-20 md:mb-28"
+            >
+              <motion.h2
+                variants={fadeInUp}
+                className="font-condensed text-[clamp(40px,7vw,80px)] font-black uppercase tracking-[-0.02em] leading-[0.9] mb-10"
+                style={project.titleGradient ? { background: project.titleGradient, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" } : undefined}
+              >
+                Sur l&apos;App Store
+              </motion.h2>
+              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
+                {project.screens
+                  .filter((s) => s.type === "poster" && s.image)
+                  .map((screen) => (
+                    <motion.img
+                      key={screen.label}
+                      variants={scaleIn}
+                      src={assetPath(screen.image!)}
+                      alt={screen.label}
+                      className="w-[230px] md:w-full flex-shrink-0 snap-center rounded-2xl border border-violet/8 shadow-[0_18px_50px_rgba(0,0,0,0.10)]"
+                    />
+                  ))}
+              </div>
+            </motion.div>
+          )}
             </>
           )}
 

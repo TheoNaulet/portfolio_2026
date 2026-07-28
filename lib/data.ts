@@ -22,7 +22,9 @@ export interface Project {
     highlightColor: string;
   };
   screens: {
-    type: "iphone" | "macbook";
+    /* "poster" = visuel plein-cadre (ex. les captures de la fiche App Store) :
+       il porte deja son propre cadre/decor, donc il n'entre dans aucun mockup. */
+    type: "iphone" | "macbook" | "poster";
     label: string;
     gradient: string;
     image?: string;
@@ -30,6 +32,55 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    name: "Tasted",
+    slug: "tasted",
+    year: "2026",
+    url: "https://tasted-app.vercel.app",
+    appStoreUrl: "https://apps.apple.com/fr/app/tasted-food-passport/id6791164853",
+    gradient: "from-[#FF3E0A] to-[#FFB08A]",
+    titleGradient: "linear-gradient(135deg, #FF3E0A, #FF8A4C, #C7340A)",
+    image: "/images/tasted/icon.png",
+    showcase: {
+      headline: "Le passeport",
+      highlight: "culinaire.",
+      sub: "Près de 2 000 spécialités du monde. Tu goûtes, tu notes, ça se coche. Comme un Pokédex, mais pour la bouffe.",
+      highlightColor: "from-[#FF3E0A] via-[#FF8A4C] to-[#C7340A]",
+    },
+    tagline: "L'app qui transforme chaque dégustation en collection. Disponible sur l'App Store.",
+    description:
+      "Tasted est un passeport culinaire : son unité n'est pas le restaurant, c'est le plat. Près de 2 000 spécialités du monde entier, rangées par univers, par famille et par pays, et posées sur une carte. Tu goûtes un plat, tu le notes, tu le photographies : il se coche dans ton FoodDex, la collection avance, le pays se colore sur ton globe et tes amis le voient passer dans le feed. Rien n'est caché — un plat pas encore goûté reste nommé et illustré, juste grisé : c'est le manque qui donne envie. Trois repos derrière : l'app Expo, une API NestJS qui reste la seule écrivaine de confiance, et un back-office Next.js pour le catalogue et la modération.",
+    role: "Créateur & Lead Developer",
+    duration: "2026 — Present",
+    stack: ["React Native", "Expo", "TypeScript", "NestJS", "Supabase", "Next.js", "Swift", "Mapbox"],
+    features: [
+      "FoodDex : près de 2 000 spécialités rangées par catégorie et par pays, avec la progression réelle sur chaque tuile",
+      "Collections à cocher : Top 100 mondial et intégrales de niche (tous les fromages AOP français), avec le « il te manque… »",
+      "Atlas : carte plein écran des spécialités du monde, virtualisée au viewport, où les villes peu denses éclosent en pétales",
+      "Dégustation : note en demi-étoiles, photo détourée en sticker côté serveur, lieu et date, puis overlay de célébration",
+      "Recettes & Mode Cuisine : pas-à-pas plein écran, minuteurs qui survivent à la navigation et sonnent écran verrouillé (Live Activity, Dynamic Island, AlarmKit)",
+      "Social : feed d'amis, likes, commentaires, classements par univers entre amis ou mondiaux, notifications push",
+      "Passeport : globe des pays goûtés ou cuisinés, top perso réordonnable au drag, stats partageables",
+      "Écosystème 3 repos : app Expo, API NestJS pour la logique sensible, back-office Next.js pour le catalogue et la modération",
+    ],
+    screens: [
+      /* `iphone` = vraies captures d'ecran (elles vont dans un mockup).
+         `poster` = visuels de la fiche App Store, qui sont de la creation
+         graphique et portent deja leur decor : jamais de mockup par-dessus. */
+      { type: "iphone", label: "FoodDex", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/screen-fooddex.jpg" },
+      { type: "iphone", label: "Page pays", gradient: "from-[#FFB08A] to-[#FF8A4C]", image: "/images/tasted/screen-pays.jpg" },
+      { type: "iphone", label: "Fiche plat", gradient: "from-[#FF8A4C] to-[#FF3E0A]", image: "/images/tasted/screen-plat.jpg" },
+      { type: "iphone", label: "Atlas", gradient: "from-[#FF3E0A] to-[#FF8A4C]", image: "/images/tasted/screen-atlas.jpg" },
+      { type: "iphone", label: "La Table", gradient: "from-[#FFB08A] to-[#FF3E0A]", image: "/images/tasted/screen-table.jpg" },
+      { type: "iphone", label: "Recette", gradient: "from-[#FF8A4C] to-[#FFB08A]", image: "/images/tasted/screen-recette.jpg" },
+      { type: "poster", label: "Goûte le monde", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-1.jpg" },
+      { type: "poster", label: "Ton passeport culinaire", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-2.jpg" },
+      { type: "poster", label: "Explore autour de toi", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-3.jpg" },
+      { type: "poster", label: "Collectionne chaque spécialité", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-4.jpg" },
+      { type: "poster", label: "Complète chaque pays", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-5.jpg" },
+      { type: "poster", label: "Partage tes découvertes", gradient: "from-[#FF3E0A] to-[#FFB08A]", image: "/images/tasted/store-6.jpg" },
+    ],
+  },
   {
     name: "Travelyzer",
     slug: "travelyzer",

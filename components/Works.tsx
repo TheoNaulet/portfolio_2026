@@ -430,7 +430,7 @@ export default function Works() {
         <div className="works-header wg-animate">
           <div className="works-title-block">
             <div className="works-label">WORKS</div>
-            <span className="works-count">05</span>
+            <span className="works-count">06</span>
           </div>
           <p className="works-header-desc">
             Une s&eacute;lection de projets sur lesquels j&apos;ai eu l&apos;opportunit&eacute;
@@ -440,7 +440,87 @@ export default function Works() {
 
         {/* Grid */}
         <div className="works-grid">
-          {/* 1. TRAVELYZER — large */}
+          {/* 1. TASTED — large */}
+          <Link
+            href="/projects/tasted"
+            className="wg-card wg-card--tasted wg-card--large wg-animate"
+            style={{ animationDelay: "0.05s" }}
+          >
+            <div className="wg-card-scene">
+              {/* Les visuels de la fiche App Store, en eventail — ce ne sont pas
+                  des captures d'ecran, ils ne passent donc pas dans un mockup. */}
+              <div className="wg-tasted-fan">
+                <img
+                  src={assetPath("/images/tasted/store-2.jpg")}
+                  alt="Tasted — ton passeport culinaire"
+                  className="wg-tasted-shot wg-tasted-shot--left"
+                />
+                <img
+                  src={assetPath("/images/tasted/store-1.jpg")}
+                  alt="Tasted — goute le monde"
+                  className="wg-tasted-shot wg-tasted-shot--center"
+                />
+                <img
+                  src={assetPath("/images/tasted/store-4.jpg")}
+                  alt="Tasted — collectionne chaque specialite"
+                  className="wg-tasted-shot wg-tasted-shot--right"
+                />
+              </div>
+              <img
+                src={assetPath("/images/tasted/icon.png")}
+                alt="Tasted"
+                className="wg-tasted-icon"
+              />
+              <span className="wg-badge wg-badge--store">Sur l&apos;App Store</span>
+            </div>
+            <div className="wg-card-info">
+              <div>
+                <div>
+                  <span className="wg-card-name" style={{ color: "#C7340A" }}>Tasted</span>
+                  <span className="wg-card-year">2026</span>
+                </div>
+                <div className="wg-card-tags">
+                  <span className="wg-tag">React Native</span>
+                  <span className="wg-tag">NestJS</span>
+                  <span className="wg-tag">Supabase</span>
+                </div>
+              </div>
+              <span className="wg-card-link">
+                Voir le projet <ArrowIcon />
+              </span>
+            </div>
+          </Link>
+
+          {/* 2. H2AIR — medium */}
+          <Link
+            href="/projects/h2air"
+            className="wg-card wg-card--h2air wg-card--medium wg-animate"
+            style={{ animationDelay: "0.15s" }}
+          >
+            <div className="wg-card-scene">
+              <Phone className="wg-phone--h2air-med" hideNotch>
+                <ScreenH2Air />
+              </Phone>
+              <span className="wg-badge wg-badge--app">App Mobile</span>
+            </div>
+            <div className="wg-card-info">
+              <div>
+                <div>
+                  <span className="wg-card-name">H2Air</span>
+                  <span className="wg-card-year">2026</span>
+                </div>
+                <div className="wg-card-tags">
+                  <span className="wg-tag">Next.js</span>
+                  <span className="wg-tag">Hydrogene</span>
+                </div>
+              </div>
+              <span className="wg-card-link">
+                Voir le projet <ArrowIcon />
+              </span>
+            </div>
+          </Link>
+
+          {/* 3. TRAVELYZER — large */}
           <Link
             href="/projects/travelyzer"
             className="wg-card wg-card--travelyzer wg-card--large wg-animate"
@@ -478,39 +558,10 @@ export default function Works() {
             </div>
           </Link>
 
-          {/* 2. H2AIR — medium */}
-          <Link
-            href="/projects/h2air"
-            className="wg-card wg-card--h2air wg-card--medium wg-animate"
-            style={{ animationDelay: "0.2s" }}
-          >
-            <div className="wg-card-scene">
-              <Phone className="wg-phone--h2air-med" hideNotch>
-                <ScreenH2Air />
-              </Phone>
-              <span className="wg-badge wg-badge--app">App Mobile</span>
-            </div>
-            <div className="wg-card-info">
-              <div>
-                <div>
-                  <span className="wg-card-name">H2Air</span>
-                  <span className="wg-card-year">2026</span>
-                </div>
-                <div className="wg-card-tags">
-                  <span className="wg-tag">Next.js</span>
-                  <span className="wg-tag">Hydrogene</span>
-                </div>
-              </div>
-              <span className="wg-card-link">
-                Voir le projet <ArrowIcon />
-              </span>
-            </div>
-          </Link>
-
-          {/* 3. SOCARE — small */}
+          {/* 4. SOCARE — medium */}
           <Link
             href="/projects/socare"
-            className="wg-card wg-card--socare wg-card--small wg-animate"
+            className="wg-card wg-card--socare wg-card--medium wg-animate"
             style={{ animationDelay: "0.3s" }}
           >
             <div className="wg-card-scene">
@@ -541,44 +592,10 @@ export default function Works() {
             </div>
           </Link>
 
-          {/* 4. LENYMAZ — small */}
-          <Link
-            href="/projects/maz-musique"
-            className="wg-card wg-card--maz wg-card--small wg-animate"
-            style={{ animationDelay: "0.15s" }}
-          >
-            <div className="wg-card-scene">
-              <div className="wg-maz-scene-bg" />
-              <MacBook className="wg-macbook--maz">
-                <img
-                  src={assetPath("/images/lenymaz/hero.png")}
-                  alt="Lenymaz website"
-                  className="wg-screen-img"
-                />
-              </MacBook>
-              <span className="wg-badge wg-badge--web">Site vitrine</span>
-            </div>
-            <div className="wg-card-info">
-              <div>
-                <div>
-                  <span className="wg-card-name" style={{ color: "#e8b080" }}>Lenymaz</span>
-                  <span className="wg-card-year">2026</span>
-                </div>
-                <div className="wg-card-tags">
-                  <span className="wg-tag">Next.js</span>
-                  <span className="wg-tag">Web Design</span>
-                </div>
-              </div>
-              <span className="wg-card-link">
-                Voir le projet <ArrowIcon />
-              </span>
-            </div>
-          </Link>
-
-          {/* 5. KASHA — small */}
+          {/* 5. KASHA — large */}
           <Link
             href="/projects/kasha"
-            className="wg-card wg-card--kasha wg-card--small wg-animate"
+            className="wg-card wg-card--kasha wg-card--large wg-animate"
             style={{ animationDelay: "0.25s" }}
           >
             <div className="wg-card-scene">
@@ -614,6 +631,41 @@ export default function Works() {
               </span>
             </div>
           </Link>
+
+          {/* 6. LENYMAZ — medium */}
+          <Link
+            href="/projects/maz-musique"
+            className="wg-card wg-card--maz wg-card--medium wg-animate"
+            style={{ animationDelay: "0.15s" }}
+          >
+            <div className="wg-card-scene">
+              <div className="wg-maz-scene-bg" />
+              <MacBook className="wg-macbook--maz">
+                <img
+                  src={assetPath("/images/lenymaz/hero.png")}
+                  alt="Lenymaz website"
+                  className="wg-screen-img"
+                />
+              </MacBook>
+              <span className="wg-badge wg-badge--web">Site vitrine</span>
+            </div>
+            <div className="wg-card-info">
+              <div>
+                <div>
+                  <span className="wg-card-name" style={{ color: "#e8b080" }}>Lenymaz</span>
+                  <span className="wg-card-year">2026</span>
+                </div>
+                <div className="wg-card-tags">
+                  <span className="wg-tag">Next.js</span>
+                  <span className="wg-tag">Web Design</span>
+                </div>
+              </div>
+              <span className="wg-card-link">
+                Voir le projet <ArrowIcon />
+              </span>
+            </div>
+          </Link>
+
         </div>
       </div>
     </section>
