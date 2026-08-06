@@ -106,6 +106,15 @@
   min-height: 480px;
 }
 
+/* Toute la largeur de la grille. Utilisee par Studio Pixel, en fin de grille :
+   les six cartes precedentes valent 2+1+2+1+2+1 = neuf spans, soit trois
+   rangees pleines — une septieme carte en `medium` laisserait deux colonnes
+   vides sur la derniere. */
+.wg-card--wide {
+  grid-column: span 3;
+  min-height: 480px;
+}
+
 .wg-card--medium {
   min-height: 480px;
 }
@@ -1418,6 +1427,56 @@
 .wg-card--tasted:hover { box-shadow: 0 20px 60px -15px rgba(255,62,10,0.22), 0 0 0 1px rgba(255,62,10,0.12); }
 
 /* ===================== */
+/* STUDIO PIXEL          */
+/* ===================== */
+/* Aucune teinte, et c'est la DA du studio elle-meme : sa page est monochrome
+   jusqu'a ce qu'un prospect tape son code, moment ou elle prend la couleur de
+   SA marque. Une carte teintee ici contredirait exactement ce qu'elle montre.
+   Les deux valeurs sont celles du studio : ivoire #F7F3EC, encre #151515. */
+.wg-card--studio .wg-card-scene {
+  background: #F7F3EC;
+}
+
+/* Le papier millimetre du premier ecran de studio-pixel.co. */
+.wg-studio-grille {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(21,21,21,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21,21,21,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 78%);
+}
+
+.wg-macbook--studio {
+  left: 38%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  z-index: 2;
+}
+
+.wg-card:hover .wg-macbook--studio {
+  transform: translate(-50%, -50%) scale(0.92) translateY(-8px);
+}
+
+/* L'ombre par defaut du telephone est calee sur des scenes sombres ; sur
+   l'ivoire elle ferait une tache grise. */
+.wg-phone--studio {
+  right: 12%;
+  bottom: 5%;
+  transform: scale(0.7) rotate(-2deg);
+  transform-origin: bottom right;
+  filter: drop-shadow(0 24px 44px rgba(21,21,21,0.22));
+  z-index: 3;
+}
+
+.wg-card:hover .wg-phone--studio {
+  transform: scale(0.7) rotate(-2deg) translateY(-6px);
+}
+
+.wg-card--studio:hover { box-shadow: 0 20px 60px -15px rgba(21,21,21,0.18), 0 0 0 1px rgba(21,21,21,0.08); }
+
+/* ===================== */
 /* ANIMATIONS            */
 /* ===================== */
 @keyframes wg-fadeUp {
@@ -1444,6 +1503,24 @@
   .wg-card--large {
     grid-column: span 2;
   }
+  /* La grille n'a plus que deux colonnes : `span 3` deborderait. */
+  .wg-card--wide {
+    grid-column: span 2;
+  }
+  .wg-macbook--studio {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+  .wg-card:hover .wg-macbook--studio {
+    transform: translate(-50%, -50%) scale(0.78) translateY(-8px);
+  }
+  .wg-phone--studio {
+    right: 6%;
+    transform: scale(0.58) rotate(-2deg);
+  }
+  .wg-card:hover .wg-phone--studio {
+    transform: scale(0.58) rotate(-2deg) translateY(-6px);
+  }
 }
 
 @media (max-width: 600px) {
@@ -1454,6 +1531,9 @@
     grid-template-columns: 1fr;
   }
   .wg-card--large {
+    grid-column: span 1;
+  }
+  .wg-card--wide {
     grid-column: span 1;
   }
   .works-header {

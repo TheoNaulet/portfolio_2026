@@ -430,7 +430,7 @@ export default function Works() {
         <div className="works-header wg-animate">
           <div className="works-title-block">
             <div className="works-label">WORKS</div>
-            <span className="works-count">06</span>
+            <span className="works-count">07</span>
           </div>
           <p className="works-header-desc">
             Une s&eacute;lection de projets sur lesquels j&apos;ai eu l&apos;opportunit&eacute;
@@ -658,6 +658,55 @@ export default function Works() {
                 <div className="wg-card-tags">
                   <span className="wg-tag">Next.js</span>
                   <span className="wg-tag">Web Design</span>
+                </div>
+              </div>
+              <span className="wg-card-link">
+                Voir le projet <ArrowIcon />
+              </span>
+            </div>
+          </Link>
+
+          {/* 7. STUDIO PIXEL — pleine largeur.
+              Elle occupe les trois colonnes, et pas par gout du grand : les six
+              cartes au-dessus valent 2+1+2+1+2+1 = neuf spans, soit trois
+              rangees pleines. Une septieme carte en `medium` laisserait deux
+              colonnes vides sur la derniere. */}
+          <Link
+            href="/projects/studio-pixel"
+            className="wg-card wg-card--studio wg-card--wide wg-animate"
+            style={{ animationDelay: "0.2s" }}
+          >
+            <div className="wg-card-scene">
+              {/* Aucun degrade colore ici, contrairement aux six autres cartes :
+                  le studio n'a pas de couleur, c'est son parti pris. Le fond est
+                  son ivoire, et le seul motif est sa grille. */}
+              <div className="wg-studio-grille" />
+              <MacBook className="wg-macbook--studio">
+                <img
+                  src={assetPath("/images/studio-pixel/accueil.webp")}
+                  alt="Studio Pixel — page d'accueil"
+                  className="wg-screen-img"
+                />
+              </MacBook>
+              <Phone className="wg-phone--studio" hideNotch>
+                <img
+                  src={assetPath("/images/studio-pixel/mobile-accueil.webp")}
+                  alt="Studio Pixel — accueil sur mobile"
+                  className="wg-screen-video"
+                />
+              </Phone>
+              <span className="wg-badge wg-badge--brand">Mon studio</span>
+            </div>
+            <div className="wg-card-info">
+              <div>
+                <div>
+                  <span className="wg-card-name" style={{ color: "#151515" }}>Studio Pixel</span>
+                  <span className="wg-card-year">2026</span>
+                </div>
+                <div className="wg-card-tags">
+                  <span className="wg-tag">Astro</span>
+                  <span className="wg-tag">Monorepo</span>
+                  <span className="wg-tag">Sites vitrines</span>
                 </div>
               </div>
               <span className="wg-card-link">

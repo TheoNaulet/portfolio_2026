@@ -264,6 +264,52 @@ export const projects: Project[] = [
     ],
   },
   {
+    /* Studio Pixel est un atelier, pas un site : un depot qui en contient N.
+       Les captures montrent la page du studio elle-meme — jamais une maquette
+       de prospect, qui n'appartient qu'a lui tant qu'il n'a pas dit oui. */
+    name: "Studio Pixel",
+    slug: "studio-pixel",
+    year: "2026",
+    url: "https://studio-pixel.co",
+    gradient: "from-[#151515] to-[#6E6860]",
+    /* Le studio n'a pas de couleur : la seule qui apparaisse sur sa page
+       appartient a un client. Le seul contraste dont il dispose est donc le
+       noir contre le gris — c'est exactement ce degrade. */
+    titleGradient: "linear-gradient(135deg, #6E6860, #151515, #6E6860)",
+    image: "/images/studio-pixel/icon.png",
+    showcase: {
+      headline: "Votre site est",
+      highlight: "déjà fait.",
+      sub: "Je construis d'abord, avec vos vrais plats et vos vrais prix. Vous jugez sur pièce. Si ça ne vous plaît pas, vous ne devez rien.",
+      highlightColor: "from-[#151515] via-[#6E6860] to-[#151515]",
+    },
+    tagline: "Mon studio de sites vitrines — un monorepo Astro qui héberge N sites clients sous un seul déploiement.",
+    description:
+      "Studio Pixel renverse l'ordre habituel d'une vente de site : la plupart des studios font signer avant de montrer, je construis d'abord. Je repère un commerce, je relève ses vrais produits, ses vrais horaires, ses vrais mots, et je livre le site entier en 48 à 72 h. Le prospect reçoit une carte au comptoir avec un code écrit à la main dessus : il le tape sur la page du studio, et son site apparaît. Techniquement, c'est un monorepo Astro — un dépôt, N sites, un seul déploiement Vercel, chaque site vivant sous son propre segment d'URL et restant un dossier autonome qu'une simple copie sort vers son propre projet le jour de la signature. Trois règles d'isolation rendent les collisions entre clients structurellement impossibles, et le registre du dépôt sert à la fois de CRM et de pilote du build.",
+    role: "Créateur & Développeur",
+    duration: "2026 — Present",
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "Node.js", "Vercel", "sharp", "Chrome DevTools Protocol"],
+    features: [
+      "Renversement commercial : le site est construit, en ligne et complet avant le premier échange — sans acompte, sans engagement, sans devis",
+      "Monorepo : un dépôt, N sites vitrines, un seul déploiement Vercel — chaque site sous son propre segment d'URL, aucun DNS à déclarer",
+      "Export en une copie : tout lien interne passe par lien(), qui porte le segment à l'atelier et le fait disparaître à l'export — le site retrouve sa racine sans qu'une URL soit réécrite",
+      "Isolation structurelle : aucune couleur ni police dans le thème global, le socle CSS ne parle qu'en variables — la charte d'un client ne peut pas fuir dans le bundle d'un autre",
+      "Couleurs mesurées, pas devinées : échantillonnées sur les supports du client, puis déplacées le long d'un seul axe jusqu'au premier point qui tient 4,5:1 sur chaque fond",
+      "Le studio n'a pas d'identité colorée : la page est monochrome jusqu'à ce qu'un prospect tape son code, et les quatre pixels de la marque se rallument alors dans SA couleur",
+      "Maquettes jamais indexables : meta robots, en-tête X-Robots-Tag posé segment par segment et robots.txt générés depuis le registre — le défaut sûr est le noindex",
+      "Assets produits par le dépôt : matières calculées et déterministes, QR code relu après génération, cartes de comptoir A6 aux polices embarquées",
+    ],
+    screens: [
+      { type: "macbook", label: "Accueil", gradient: "from-[#151515] to-[#6E6860]", image: "/images/studio-pixel/accueil.webp" },
+      { type: "macbook", label: "Le principe", gradient: "from-[#6E6860] to-[#151515]", image: "/images/studio-pixel/renversement.webp" },
+      { type: "macbook", label: "Le process", gradient: "from-[#151515] to-[#B8AEA2]", image: "/images/studio-pixel/protocole.webp" },
+      { type: "macbook", label: "Réalisations", gradient: "from-[#B8AEA2] to-[#151515]", image: "/images/studio-pixel/realisations.webp" },
+      { type: "macbook", label: "Le studio", gradient: "from-[#6E6860] to-[#B8AEA2]", image: "/images/studio-pixel/studio.webp" },
+      { type: "iphone", label: "Accueil mobile", gradient: "from-[#151515] to-[#6E6860]", image: "/images/studio-pixel/mobile-accueil.webp" },
+      { type: "iphone", label: "Le process", gradient: "from-[#6E6860] to-[#151515]", image: "/images/studio-pixel/mobile-protocole.webp" },
+    ],
+  },
+  {
     name: "Kasha",
     slug: "kasha",
     year: "2026",
