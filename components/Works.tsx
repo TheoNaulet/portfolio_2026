@@ -278,9 +278,19 @@ function ScreenCotezillaDashboard() {
 
 /* ─── Screen: H2Air (video demo) ─── */
 function ScreenH2Air() {
+  /* Le `poster` n'est pas decoratif, il est la SEULE image que ce telephone
+     affiche en pratique. `h2air-demo.mp4` pese 98 Mo et son atome `moov` est
+     ecrit A LA FIN du fichier (offset 102 577 591) : le navigateur doit donc
+     avoir telecharge l'integralite des 98 Mo avant de pouvoir decoder la
+     premiere image. Mesure en local, sur localhost : `readyState` reste a 0 et
+     `buffered` a 0 apres 24 secondes, sans qu'aucune erreur ne soit levee — le
+     telephone restait un rectangle noir.
+     Le jour ou la video est reencodee (`ffmpeg -movflags +faststart`, et a un
+     poids raisonnable), elle reprendra sa place toute seule par-dessus. */
   return (
     <video
       src={assetPath("/images/h2air-demo.mp4")}
+      poster={assetPath("/images/h2air/around_me.PNG")}
       autoPlay
       loop
       muted
@@ -491,27 +501,43 @@ export default function Works() {
             </div>
           </Link>
 
-          {/* 2. H2AIR — medium */}
+          {/* 2. STUDIO PIXEL — medium */}
           <Link
-            href="/projects/h2air"
-            className="wg-card wg-card--h2air wg-card--medium wg-animate"
+            href="/projects/studio-pixel"
+            className="wg-card wg-card--studio wg-card--medium wg-animate"
             style={{ animationDelay: "0.15s" }}
           >
             <div className="wg-card-scene">
-              <Phone className="wg-phone--h2air-med" hideNotch>
-                <ScreenH2Air />
+              {/* Aucun degrade colore ici, contrairement aux six autres cartes :
+                  le studio n'a pas de couleur, c'est son parti pris. Le fond est
+                  son ivoire, et le seul motif est sa grille. */}
+              <div className="wg-studio-grille" />
+              <MacBook className="wg-macbook--studio">
+                <img
+                  src={assetPath("/images/studio-pixel/accueil.webp")}
+                  alt="Studio Pixel — page d'accueil"
+                  className="wg-screen-img"
+                />
+              </MacBook>
+              <Phone className="wg-phone--studio" hideNotch>
+                <img
+                  src={assetPath("/images/studio-pixel/mobile-accueil.webp")}
+                  alt="Studio Pixel — accueil sur mobile"
+                  className="wg-screen-video"
+                />
               </Phone>
-              <span className="wg-badge wg-badge--app">App Mobile</span>
+              <span className="wg-badge wg-badge--brand">Mon studio</span>
             </div>
             <div className="wg-card-info">
               <div>
                 <div>
-                  <span className="wg-card-name">H2Air</span>
+                  <span className="wg-card-name" style={{ color: "#151515" }}>Studio Pixel</span>
                   <span className="wg-card-year">2026</span>
                 </div>
                 <div className="wg-card-tags">
-                  <span className="wg-tag">Next.js</span>
-                  <span className="wg-tag">Hydrogene</span>
+                  <span className="wg-tag">Astro</span>
+                  <span className="wg-tag">Monorepo</span>
+                  <span className="wg-tag">Sites vitrines</span>
                 </div>
               </div>
               <span className="wg-card-link">
@@ -666,47 +692,47 @@ export default function Works() {
             </div>
           </Link>
 
-          {/* 7. STUDIO PIXEL — pleine largeur.
+          {/* 7. H2AIR — pleine largeur.
               Elle occupe les trois colonnes, et pas par gout du grand : les six
               cartes au-dessus valent 2+1+2+1+2+1 = neuf spans, soit trois
               rangees pleines. Une septieme carte en `medium` laisserait deux
-              colonnes vides sur la derniere. */}
+              colonnes vides sur la derniere.
+              Un telephone seul flotterait dans une scene aussi large : deux
+              vraies captures l'encadrent, en retrait. */}
           <Link
-            href="/projects/studio-pixel"
-            className="wg-card wg-card--studio wg-card--wide wg-animate"
+            href="/projects/h2air"
+            className="wg-card wg-card--h2air wg-card--wide wg-animate"
             style={{ animationDelay: "0.2s" }}
           >
             <div className="wg-card-scene">
-              {/* Aucun degrade colore ici, contrairement aux six autres cartes :
-                  le studio n'a pas de couleur, c'est son parti pris. Le fond est
-                  son ivoire, et le seul motif est sa grille. */}
-              <div className="wg-studio-grille" />
-              <MacBook className="wg-macbook--studio">
+              <Phone className="wg-phone--h2air-flanc wg-phone--h2air-flanc-g" hideNotch>
                 <img
-                  src={assetPath("/images/studio-pixel/accueil.webp")}
-                  alt="Studio Pixel — page d'accueil"
-                  className="wg-screen-img"
-                />
-              </MacBook>
-              <Phone className="wg-phone--studio" hideNotch>
-                <img
-                  src={assetPath("/images/studio-pixel/mobile-accueil.webp")}
-                  alt="Studio Pixel — accueil sur mobile"
+                  src={assetPath("/images/h2air/itinerary.PNG")}
+                  alt="H2Air — itineraire"
                   className="wg-screen-video"
                 />
               </Phone>
-              <span className="wg-badge wg-badge--brand">Mon studio</span>
+              <Phone className="wg-phone--h2air-flanc wg-phone--h2air-flanc-d" hideNotch>
+                <img
+                  src={assetPath("/images/h2air/green_impact.PNG")}
+                  alt="H2Air — impact"
+                  className="wg-screen-video"
+                />
+              </Phone>
+              <Phone className="wg-phone--h2air-med" hideNotch>
+                <ScreenH2Air />
+              </Phone>
+              <span className="wg-badge wg-badge--app">App Mobile</span>
             </div>
             <div className="wg-card-info">
               <div>
                 <div>
-                  <span className="wg-card-name" style={{ color: "#151515" }}>Studio Pixel</span>
+                  <span className="wg-card-name">H2Air</span>
                   <span className="wg-card-year">2026</span>
                 </div>
                 <div className="wg-card-tags">
-                  <span className="wg-tag">Astro</span>
-                  <span className="wg-tag">Monorepo</span>
-                  <span className="wg-tag">Sites vitrines</span>
+                  <span className="wg-tag">Next.js</span>
+                  <span className="wg-tag">Hydrogene</span>
                 </div>
               </div>
               <span className="wg-card-link">

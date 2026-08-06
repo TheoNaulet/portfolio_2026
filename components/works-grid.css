@@ -1066,6 +1066,38 @@
   width: 62%;
 }
 
+/* H2Air occupe les trois colonnes (voir `.wg-card--wide`). Un telephone seul y
+   flotterait : deux vraies captures l'encadrent, en retrait et en second plan.
+   Les decalages sont en pixels et pas en pourcentage — la scene fait toute la
+   largeur de la grille, un pourcentage ecarterait les flancs jusqu'aux bords. */
+.wg-phone--h2air-flanc {
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  opacity: 0.9;
+  filter: drop-shadow(0 22px 42px rgba(0,90,70,0.22));
+}
+
+.wg-phone--h2air-flanc-g {
+  transform: translate(-50%, -50%) translateX(-215px) rotate(-7deg) scale(0.84);
+}
+
+.wg-phone--h2air-flanc-d {
+  transform: translate(-50%, -50%) translateX(215px) rotate(7deg) scale(0.84);
+}
+
+.wg-card:hover .wg-phone--h2air-flanc-g {
+  transform: translate(-50%, -50%) translateX(-240px) rotate(-9deg) scale(0.84);
+}
+
+.wg-card:hover .wg-phone--h2air-flanc-d {
+  transform: translate(-50%, -50%) translateX(240px) rotate(9deg) scale(0.84);
+}
+
+.wg-card--h2air .wg-phone--h2air-med {
+  z-index: 3;
+}
+
 .wg-card--h2air:hover { box-shadow: 0 20px 60px -15px rgba(0,200,150,0.2), 0 0 0 1px rgba(0,200,150,0.1); }
 
 /* ===================== */
@@ -1448,30 +1480,32 @@
   mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 78%);
 }
 
+/* La carte tient dans UNE colonne : le MacBook est ramene a la meme echelle que
+   celui de Maz, la seule autre carte `medium` qui en porte un. */
 .wg-macbook--studio {
-  left: 38%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(0.92);
+  left: 44%;
+  top: 48%;
+  transform: translate(-50%, -50%) scale(0.72);
   z-index: 2;
 }
 
 .wg-card:hover .wg-macbook--studio {
-  transform: translate(-50%, -50%) scale(0.92) translateY(-8px);
+  transform: translate(-50%, -50%) scale(0.72) translateY(-8px);
 }
 
 /* L'ombre par defaut du telephone est calee sur des scenes sombres ; sur
    l'ivoire elle ferait une tache grise. */
 .wg-phone--studio {
-  right: 12%;
-  bottom: 5%;
-  transform: scale(0.7) rotate(-2deg);
+  right: 4%;
+  bottom: 4%;
+  transform: scale(0.5) rotate(-2deg);
   transform-origin: bottom right;
-  filter: drop-shadow(0 24px 44px rgba(21,21,21,0.22));
+  filter: drop-shadow(0 20px 36px rgba(21,21,21,0.2));
   z-index: 3;
 }
 
 .wg-card:hover .wg-phone--studio {
-  transform: scale(0.7) rotate(-2deg) translateY(-6px);
+  transform: scale(0.5) rotate(-2deg) translateY(-6px);
 }
 
 .wg-card--studio:hover { box-shadow: 0 20px 60px -15px rgba(21,21,21,0.18), 0 0 0 1px rgba(21,21,21,0.08); }
@@ -1507,19 +1541,15 @@
   .wg-card--wide {
     grid-column: span 2;
   }
-  .wg-macbook--studio {
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.78);
+  /* La scene de H2Air a perdu une colonne : les flancs se rapprochent, sinon
+     ils sortent du cadre. */
+  .wg-phone--h2air-flanc-g,
+  .wg-card:hover .wg-phone--h2air-flanc-g {
+    transform: translate(-50%, -50%) translateX(-150px) rotate(-7deg) scale(0.78);
   }
-  .wg-card:hover .wg-macbook--studio {
-    transform: translate(-50%, -50%) scale(0.78) translateY(-8px);
-  }
-  .wg-phone--studio {
-    right: 6%;
-    transform: scale(0.58) rotate(-2deg);
-  }
-  .wg-card:hover .wg-phone--studio {
-    transform: scale(0.58) rotate(-2deg) translateY(-6px);
+  .wg-phone--h2air-flanc-d,
+  .wg-card:hover .wg-phone--h2air-flanc-d {
+    transform: translate(-50%, -50%) translateX(150px) rotate(7deg) scale(0.78);
   }
 }
 
@@ -1535,6 +1565,11 @@
   }
   .wg-card--wide {
     grid-column: span 1;
+  }
+  /* Une seule colonne : les flancs de H2Air n'ont plus la place d'exister et
+     deborderaient sous le telephone central. On les retire. */
+  .wg-phone--h2air-flanc {
+    display: none;
   }
   .works-header {
     flex-direction: column;
